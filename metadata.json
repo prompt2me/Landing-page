@@ -1,0 +1,6 @@
+{
+  "name": "Waymark Folio",
+  "description": "Editorial portfolio agency helping travel creators turn trip archives into brand partnership decks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

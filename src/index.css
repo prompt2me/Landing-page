@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-style: normal;
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #0a0a0a;
+  }
+
+  body {
+    font-style: normal;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Named text styles from B1 visual system */
+@layer components {
+  .heading-1 {
+    @apply text-4xl md:text-6xl font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  .heading-2 {
+    @apply text-3xl md:text-5xl font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  .heading-3 {
+    @apply text-2xl md:text-4xl font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  .heading-4 {
+    @apply text-2xl md:text-3xl font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  .heading-5 {
+    @apply text-xl md:text-2xl font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  .heading-6 {
+    @apply text-xl font-semibold tracking-tight;
+    text-wrap: balance;
+  }
+
+  .title-1 {
+    @apply text-xl font-medium;
+    text-wrap: balance;
+  }
+
+  .title-2 {
+    @apply text-lg font-medium;
+    text-wrap: balance;
+  }
+
+  .title-3 {
+    @apply text-base font-medium;
+    text-wrap: balance;
+  }
+
+  .title-4 {
+    @apply text-sm font-medium;
+  }
+
+  .title-5 {
+    @apply text-xs font-medium;
+  }
+
+  .body-1 {
+    @apply text-base font-semibold;
+    text-wrap: pretty;
+  }
+
+  .body-2 {
+    @apply text-base font-medium;
+    text-wrap: pretty;
+  }
+
+  .body-3 {
+    @apply text-base font-normal;
+    text-wrap: pretty;
+  }
+
+  .body-4 {
+    @apply text-sm font-semibold;
+    text-wrap: pretty;
+  }
+
+  .body-5 {
+    @apply text-sm font-medium;
+    text-wrap: pretty;
+  }
+
+  .body-6 {
+    @apply text-sm font-normal;
+    text-wrap: pretty;
+  }
+
+  .button-lg {
+    @apply text-lg font-semibold whitespace-nowrap shrink-0;
+  }
+
+  .button-md {
+    @apply text-base font-semibold whitespace-nowrap shrink-0;
+  }
+
+  .button-sm {
+    @apply text-sm font-semibold whitespace-nowrap shrink-0;
+  }
+
+  .button-xsm {
+    @apply text-xs font-semibold whitespace-nowrap shrink-0;
+  }
+
+  .caption-1 {
+    @apply text-sm font-medium;
+  }
+
+  .caption-2 {
+    @apply text-sm font-normal;
+  }
+
+  .caption-3 {
+    @apply text-xs font-semibold;
+  }
+
+  .caption-4 {
+    @apply text-xs font-medium;
+  }
+
+  .caption-5 {
+    @apply text-xs font-normal;
+  }
+
+  /* B7 base motion curve and scroll reveal states */
+  .ease-weighted {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-block {
+    opacity: 0;
+    transform: translateY(32px);
+    transition-property: opacity, transform;
+    transition-duration: 700ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reveal-block.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-block {
+      transform: none;
+      transition-property: opacity;
+      transition-duration: 300ms;
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
